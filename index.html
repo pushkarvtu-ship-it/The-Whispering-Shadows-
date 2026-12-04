@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>The Whispering Shadows – Pay & Read</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#7f5af0" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Whispering Shadows" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body oncontextmenu="return false;">
+  <header class="header">
+    <div class="container header-inner">
+      <div class="logo"><span class="logo-icon">📖</span><span>Bookspot</span></div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="cover-wrap">
+        <img src="cover-001.jpg" alt="The Whispering Shadows" class="cover" />
+        <div class="badge">Pay to Read</div>
+      </div>
+      <div class="product-info">
+        <p class="tag">Fantasy Adventure • First Edition 2026</p>
+        <h1>The Whispering Shadows</h1>
+        <p class="subtitle">A Tale of Forgotten Secrets</p>
+        <p class="author">by <strong>Pushkar</strong></p>
+        <div class="price-row">
+          <span class="price">₹100</span>
+          <span class="mrp">₹499</span>
+          <span class="discount">60% off</span>
+        </div>
+        <div class="delivery-info">
+          <div class="del-item"><span class="icon">1️⃣</span><div><strong>Pay ₹100</strong><p>via UPI</p></div></div>
+          <div class="del-item"><span class="icon">2️⃣</span><div><strong>Enter Transaction ID</strong><p>from your UPI app</p></div></div>
+          <div class="del-item"><span class="icon">3️⃣</span><div><strong>Read the Book</strong><p>Full access unlocked</p></div></div>
+        </div>
+        <button class="btn-buy" onclick="scrollToBuy()">Pay ₹100 & Read</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about">
+    <div class="container">
+      <h2>About the Book</h2>
+      <div class="about-text">
+        <p>In a world where shadows whisper forgotten secrets, three siblings—Julian, Lucy, and Alexander—are drawn into a mysterious journey after receiving a strange invitation from their eccentric relative, Dr. Wilkie Collins.</p>
+        <p>From the grimy Pent House to the enchanted forests of Aura’s Hallow, the living library of Tilozer, and the dark Iron Spire of the Dark King, they discover mechanical birds, ancient prophecies, crystal vaults, and the true power of unity.</p>
+        <ul class="features">
+          <li>Full novel – 222 pages</li>
+          <li>Original fantasy world with maps</li>
+          <li>Pay once → Read the full book</li>
+          <li>© 2026 Pushkar • Bookspot Publishers</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAMPLE -->
+  <section class="sample">
+    <div class="container">
+      <h2>Free Sample</h2>
+      <div class="sample-box">
+        <p class="sample-text">A stale, grime-laden haze hung thick in the air, mirroring the fog in Arthur’s mind… Something else was lurking in the shadows. Arthur found a mechanical bird next to him. On the rotting wallpaper hung a massive, tarnished painting of his family’s ancient estate. Julian, Lucy, and Alexander were about to discover that their family’s secrets ran deeper than anyone imagined.</p>
+        <p class="sample-more">To read the full book, pay ₹100 below.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAY & READ -->
+  <section class="buy-section" id="buy">
+    <div class="container">
+      <h2>Pay ₹100 to Read the Full Book</h2>
+      <p class="buy-sub">Payment is compulsory. After payment you can read and download.</p>
+
+      <!-- Payment Card -->
+      <div class="payment-card" id="paymentCard">
+        <div class="step-label">Step 1 — Pay ₹100 via UPI</div>
+        <div class="pay-header">
+          <span class="pay-amount">₹100</span>
+          <span class="pay-for">Unlock Full Book</span>
+        </div>
+
+        <div class="upi-box">
+          <p class="upi-label">Pay using any UPI app</p>
+          <div class="upi-id-row">
+            <code id="upiId">9844302516@ybl</code>
+            <button class="btn-copy" onclick="copyUpi()">Copy</button>
+          </div>
+          <div class="qr-wrap">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi%3A%2F%2Fpay%3Fpa%3D9844302516%40ybl%26pn%3DPushkar%26am%3D100%26cu%3DINR%26tn%3DWhisperingShadows" alt="UPI QR" width="200" height="200" />
+            <p class="qr-note">Scan with GPay / PhonePe / Paytm / BHIM</p>
+          </div>
+          <a class="btn-upi" href="upi://pay?pa=9844302516@ybl&pn=Pushkar&am=100&cu=INR&tn=WhisperingShadows">
+            Open UPI App & Pay ₹100
+          </a>
+        </div>
+
+        <div class="confirm-box">
+          <p><strong>Step 2 — Enter Transaction ID</strong></p>
+          <p class="small">After paying, open your UPI app → Transaction History → copy the UTR / Transaction ID and paste it here.</p>
+          <label>Transaction ID / UTR</label>
+          <input type="text" id="txnId" placeholder="Enter Transaction ID here" maxlength="40" />
+          <button class="btn-confirm" onclick="submitPayment()">Unlock & Read Book</button>
+          <p id="txnError" class="error"></p>
+          <p class="trust-note">Money goes directly to 9844302516@ybl</p>
+        </div>
+      </div>
+
+      <!-- Unlocked -->
+      <div class="unlocked-card" id="unlockedCard" style="display:none;">
+        <div class="success-icon">✓</div>
+        <h3>Payment Successful – You Can Read Now</h3>
+        <p>Thank you! Your full book access is unlocked.</p>
+        <div class="download-btns">
+          <a class="btn-download" href="The_Whispering_Shadows.pdf" download>📄 Read / Download PDF</a>
+        </div>
+        <p class="enjoy">Enjoy the adventure in Aethelgard!</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 Pushkar. All rights reserved.</p>
+      <p>Publisher: Bookspot Publishers</p>
+      <p class="small">Pay ₹100 → Read the full book. No login required.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <div id="installBanner" style="display:none; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#7f5af0; color:white; padding:14px 24px; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.4); z-index:999; text-align:center; max-width:90%;">
+    <p style="margin:0 0 10px; font-weight:600;">Install this app on your phone</p>
+    <button id="installBtn" style="background:white; color:#7f5af0; border:none; padding:10px 20px; border-radius:8px; font-weight:700; cursor:pointer;">Add to Home Screen</button>
+    <button onclick="document.getElementById('installBanner').style.display='none'" style="background:transparent; color:white; border:1px solid rgba(255,255,255,0.4); padding:10px 14px; border-radius:8px; margin-left:8px; cursor:pointer;">Later</button>
+  </div>
+
+  <script>
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(console.log);
+    }
+
+    // Install prompt
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBanner').style.display = 'block';
+    });
+
+    document.getElementById('installBtn')?.addEventListener('click', async () => {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        document.getElementById('installBanner').style.display = 'none';
+      }
+    });
+  </script>
+
+</body>
+</html>
